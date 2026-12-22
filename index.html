@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  Copyright © 2026 Cristixn.Dev
+  All Rights Reserved.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Cristixn.Dev">
+<title>Nebula X</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1019">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+ <div><div class="lab">&lt;/&gt; Cristixn.Dev</div><h1>NEBULA <b>X</b></h1></div>
+ <svg width="52" viewBox="0 0 50 54" aria-hidden="true"><path d="M25 2 47 14v26L25 52 3 40V14Z" fill="#16343a" stroke="#5fffe0" stroke-width="1.5"/><path d="M16 18l18 18M34 18 16 36" stroke="#5fffe0" stroke-width="4" fill="none"/></svg>
+</header>
+<section class="screen">
+ <h2>01 / NÚCLEO DE CÁLCULO</h2>
+ <div class="core">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <defs><radialGradient id="g"><stop offset="0" stop-color="#d5fff7"/><stop offset=".35" stop-color="#5fffe0"/><stop offset="1" stop-color="#5fffe0" stop-opacity="0"/></radialGradient></defs>
+   <circle cx="50" cy="50" r="48" fill="none" stroke="#3a6470" stroke-dasharray="2 4"/>
+   <circle cx="50" cy="50" r="17" fill="url(#g)"/>
+   <g class="spin" fill="none" stroke="#5fffe0" stroke-width="1.4">
+    <ellipse cx="50" cy="50" rx="42" ry="15" transform="rotate(35 50 50)"/>
+    <ellipse cx="50" cy="50" rx="42" ry="15" transform="rotate(-35 50 50)"/>
+    <ellipse cx="50" cy="50" rx="42" ry="15" transform="rotate(95 50 50)"/>
+    <circle cx="80" cy="26" r="3.5" fill="#c2b5ff" stroke="none"/><circle cx="18" cy="67" r="3.5" fill="#5fffe0" stroke="none"/>
+   </g>
+  </svg>
+  <div class="out"><div id="expr"></div><div id="res" aria-live="polite">0</div></div>
+ </div>
+ <div class="row"><button class="pill" id="mode">DEG</button><button class="pill" id="mem">M: 0</button><button class="pill" id="copy">Copiar</button></div>
+</section>
+<div class="row" role="tablist">
+ <button class="pill" role="tab" id="t1" aria-selected="true">Cálculo</button>
+ <button class="pill" role="tab" id="t2" aria-selected="false">Funciones</button>
+</div>
+<section class="panel"><h2>02 / OPERADORES</h2><div class="grid six" id="p1"></div><div class="grid six" id="p2" hidden></div></section>
+<section class="panel"><h2>03 / ENTRADA</h2><div class="grid four" id="pad"></div></section>
+<section class="panel"><div class="head"><h2>04 / REGISTRO</h2><button class="pill" id="clear">Vaciar</button></div><ul id="hist"></ul></section>
+<footer><span>&lt;/&gt; Cristixn.Dev · Original Software</span><span>© 2026 · All Rights Reserved</span></footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
