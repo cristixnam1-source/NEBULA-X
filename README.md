@@ -2,20 +2,15 @@
 
 <img src="icon-512.png" width="200" alt="Icono de Nebula X">
 
-Calculadora científica para celular.  
+Calculadora científica para celular.
 Desarrollado por `</> Cristixn.Dev`.
 
 ## Archivos
-- `index.html`: estructura
-- `style.css`: diseño
-- `script.js`: cálculos
-- `nebula-x.html`: versión en un solo archivo
+- `index.html`: la app completa (diseño y cálculos incluidos)
 - `manifest.json` e `icon-*.png`: icono de la app
 - `LICENSE.txt`: condiciones de uso
 
 ## Uso
-Accede a Nebula X desde el enlace de GitHub Pages del proyecto.
-Puedes utilizar la calculadora desde tu celular o computadora.
-Si tu navegador es compatible, utiliza la opción de instalar la aplicación o añadirla a la pantalla de inicio.
+Sube todos los archivos a la raíz del repositorio y activa GitHub Pages, o abre `index.html` en el navegador.
 
 © 2026 Cristixn.Dev · All Rights Reserved

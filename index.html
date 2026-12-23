@@ -1,21 +1,63 @@
 <!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="author" content="Cristixn.Dev">
 <!--
   Copyright © 2026 Cristixn.Dev
   All Rights Reserved.
 -->
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="author" content="Cristixn.Dev">
 <title>Nebula X</title>
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.json?v=2">
 <meta name="theme-color" content="#0b1019">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Calculadora científica futurista para celular, llamada Nebula X. Tiene trigonometría en grados o radianes, logaritmos, potencias, memoria e historial. Diseño oscuro tipo laboratorio con átomo animado.">
+<style>
+/*
+  Copyright © 2026 Cristixn.Dev
+  All Rights Reserved.
+*/
+
+/* una columna: marca, núcleo, pestañas, operadores, entrada, registro */
+:root{color-scheme:dark;--bg:#0b1019;--panel:#131b28;--line:#2b3a4d;--key:#1b2537;--text:#e8f1f8;--dim:#93a7ba;--mint:#5fffe0;--violet:#c2b5ff;--rose:#ffb1c4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at 0 0,#12353a,transparent 45%),radial-gradient(circle at 100% 75%,#2a1f4a,transparent 50%),var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:460px;margin:0 auto;padding-block:16px;display:grid;gap:14px}
+main>*{min-width:0}
+header{display:flex;justify-content:space-between;align-items:center}
+.lab{font-size:11px;letter-spacing:.3em;color:var(--dim)}
+h1{margin:0;font-size:26px;letter-spacing:.12em}h1 b{color:var(--mint)}
+.screen{border:1px solid #2f6a6c;border-radius:28px 6px 28px 6px;padding:16px;background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/24px 24px,#0f1b27}
+h2{margin:0 0 10px;font-size:11px;letter-spacing:.25em;color:var(--dim)}
+.core{display:flex;align-items:center;gap:12px;min-height:120px}
+.core svg{width:78px;flex:none}
+.spin{transform-origin:50px 50px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.out{flex:1;min-width:0;text-align:right;font-variant-numeric:tabular-nums}
+#expr{color:var(--dim);font-size:18px;min-height:24px;overflow-x:auto;white-space:nowrap}
+#res{color:var(--mint);font-size:44px;font-weight:700;overflow-x:auto;white-space:nowrap}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--key);touch-action:manipulation;user-select:none}
+button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.pill{border-radius:30px;padding:9px 18px;font-size:14px}
+.pill[aria-selected=true]{background:var(--mint);color:#06231e;font-weight:700;border-color:var(--mint)}
+.panel{background:#131b28cc;border:1px solid var(--line);border-radius:24px;padding:14px}
+.grid{display:grid;gap:8px}
+.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid button{border-radius:13px 4px 13px 4px;box-shadow:0 3px 0 #05080d;height:52px;font-size:21px;font-weight:600;padding:0}
+.six button{font-size:16px;height:48px;color:var(--violet);background:#202442}
+.grid button:active{transform:translateY(3px);box-shadow:none;filter:brightness(1.5)}
+.grid .op{color:var(--mint);background:#16343a}
+.grid .del{color:var(--rose);background:#35222f}
+.grid .eq{background:linear-gradient(135deg,var(--mint),#6fc8ff);color:#06231e;font-size:28px}
+.head{display:flex;justify-content:space-between;align-items:center}
+#hist{list-style:none;margin:0;padding:0;max-height:180px;overflow-y:auto}
+#hist button{width:100%;text-align:right;background:none;border:0;border-top:1px solid var(--line);padding:8px 0;color:var(--dim);overflow-wrap:anywhere}
+#hist b{display:block;color:var(--text);font-size:18px}
+footer{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.25em;color:var(--dim)}
+</style>
 <main>
 <header>
  <div><div class="lab">&lt;/&gt; Cristixn.Dev</div><h1>NEBULA <b>X</b></h1></div>
@@ -48,6 +90,233 @@
 <section class="panel"><div class="head"><h2>04 / REGISTRO</h2><button class="pill" id="clear">Vaciar</button></div><ul id="hist"></ul></section>
 <footer><span>&lt;/&gt; Cristixn.Dev · Original Software</span><span>© 2026 · All Rights Reserved</span></footer>
 </main>
-<script src="script.js"></script>
-</body>
-</html>
+<script>
+/*
+  Copyright © 2026 Cristixn.Dev
+  All Rights Reserved.
+*/
+
+/* ===== Motor de cálculo (parser propio, sin eval) ===== */
+function evaluate(tokens, deg){
+  let i=0;
+  const peek=()=>tokens[i], take=()=>tokens[i++];
+  const rad=x=>deg?x*Math.PI/180:x, inv=x=>deg?x*180/Math.PI:x;
+  const clean=x=>Math.abs(x)<1e-12?0:x;
+  const fact=n=>{if(n<0||!Number.isInteger(n)||n>170)throw 0;let r=1;for(let k=2;k<=n;k++)r*=k;return r};
+  const F={'sin':x=>clean(Math.sin(rad(x))),'cos':x=>clean(Math.cos(rad(x))),
+    'tan':x=>{if(Math.abs(Math.cos(rad(x)))<1e-12)throw 0;return clean(Math.tan(rad(x)))},
+    'asin':x=>inv(Math.asin(x)),'acos':x=>inv(Math.acos(x)),'atan':x=>inv(Math.atan(x)),
+    'ln':Math.log,'log':Math.log10,'√':Math.sqrt,'∛':Math.cbrt,'abs':Math.abs,'exp':Math.exp};
+  const isNum=t=>t!==undefined&&/^[\d.]/.test(t);
+  const startsValue=t=>t!==undefined&&(isNum(t)||t==='π'||t==='e'||t==='('||t==='Ans'||t in F);
+  function expr(){
+    let v=term().v;
+    while(peek()==='+'||peek()==='−'){
+      const s=take()==='+'?1:-1, r=term();
+      v+=s*(r.pct?v*r.v:r.v); /* 200 + 10% = 220 */
+    }
+    return v;
+  }
+  function term(){
+    let a=unary(), v=a.v, pct=a.pct;
+    while(peek()==='×'||peek()==='÷'||startsValue(peek())){
+      const op=(peek()==='×'||peek()==='÷')?take():'×', b=unary().v;
+      v=op==='×'?v*b:v/b; pct=false;
+    }
+    return {v,pct};
+  }
+  function unary(){
+    if(peek()==='−'){take();const u=unary();return {v:-u.v,pct:u.pct}}
+    return power();
+  }
+  function power(){
+    let a=postfix();
+    if(peek()==='^'){take();return {v:Math.pow(a.v,unary().v),pct:false}}
+    return a;
+  }
+  function postfix(){
+    let v=primary(), pct=false;
+    for(;;){
+      if(peek()==='²'){take();v*=v}
+      else if(peek()==='!'){take();v=fact(v)}
+      else if(peek()==='%'){take();v/=100;pct=true}
+      else return {v,pct};
+    }
+  }
+  function primary(){
+    const t=take();
+    if(isNum(t)){const n=Number(t);if(Number.isNaN(n))throw 0;return n}
+    if(t==='π')return Math.PI;
+    if(t==='e')return Math.E;
+    if(t==='Ans')return ans;
+    if(t==='('){const v=expr();if(peek()===')')take();return v}
+    if(t in F){ if(peek()!=='(')throw 0; return F[t](primary()) }
+    throw 0;
+  }
+  const out=expr();
+  if(i<tokens.length||!Number.isFinite(out))throw 0;
+  return out;
+}
+const fmt=n=>String(Number(n.toPrecision(12)));
+
+/* ===== Interfaz ===== */
+const $=id=>document.getElementById(id);
+let tokens=[], ans=0, memory=0, deg=true, done=false, history=[];
+try{const s=JSON.parse(localStorage.getItem('qx'));if(s){ans=s.ans||0;memory=s.memory||0;deg=s.deg!==false;history=s.history||[]}}catch(e){}
+const save=()=>{try{localStorage.setItem('qx',JSON.stringify({ans,memory,deg,history}))}catch(e){}};
+
+const show=t=>t.join('');
+function render(result){
+  $('expr').textContent=show(tokens);
+  let r=result;
+  if(r===undefined){try{r=tokens.length?fmt(evaluate(tokens,deg)):'0'}catch(e){r=tokens.length?'…':'0'}}
+  $('res').textContent=r;
+  $('res').style.fontSize=r.length>11?'28px':'44px';
+  $('mode').textContent=deg?'DEG':'RAD';
+  $('mem').textContent='M: '+fmt(memory);
+  for(const id of ['expr','res'])$(id).scrollLeft=1e6;
+}
+function renderHist(){
+  $('hist').replaceChildren(...(history.length?history.map(h=>{
+    const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('b');
+    b.textContent=h.e;s.textContent='= '+h.r;b.append(s);
+    b.onclick=()=>{insert(h.r.replace('-','−'));};
+    li.append(b);return li;
+  }):[Object.assign(document.createElement('li'),{textContent:'Sin cálculos todavía.'})]));
+}
+const binary=['+','−','×','÷','^','%','²','!'];
+function insert(t){
+  if(done){tokens=binary.includes(t)?['Ans']:[];done=false}
+  const last=tokens[tokens.length-1];
+  if(/^[\d.]$/.test(t)){
+    if(last&&/^[\d.]+$/.test(last)){
+      if(t==='.'&&last.includes('.'))return;
+      tokens[tokens.length-1]=last+t;
+    }else tokens.push(t==='.'?'0.':t);
+  }else if(['+','×','÷','^'].includes(t)&&['+','−','×','÷','^'].includes(last))tokens[tokens.length-1]=t;
+  else if(/^−?[\d.]+(e[+−-]?\d+)?$/.test(t)&&t.length>1){
+    if(t[0]==='−')tokens.push('(','−',String(Number(t.slice(1))),')');else tokens.push(t);
+  }else tokens.push(t);
+  render();
+}
+function equals(){
+  if(!tokens.length)return;
+  try{
+    const v=evaluate(tokens,deg), r=fmt(v);
+    history.unshift({e:show(tokens),r});history=history.slice(0,30);
+    ans=v;done=true;save();renderHist();render(r);
+  }catch(e){render('Error')}
+}
+const actions={
+  AC(){tokens=[];done=false;render()},
+  '⌫'(){
+    done=false;const last=tokens.pop();
+    if(last&&/^\d|^\d*\./.test(last)&&last.length>1)tokens.push(last.slice(0,-1));
+    render();
+  },
+  '±'(){
+    if(done){tokens=['Ans'];done=false}
+    const n=tokens.length, value=t=>/^[\d.]|^(π|e|Ans)$/.test(t||'');
+    if(tokens[n-1]===')'&&tokens[n-4]==='('&&tokens[n-3]==='−'&&value(tokens[n-2]))tokens.splice(n-4,4,tokens[n-2]);
+    else if(!value(tokens[n-1])){insert('−');return}
+    else if(tokens[n-2]==='−'&&(n<3||tokens[n-3]==='('))tokens.splice(n-2,1);
+    else tokens.splice(n-1,1,'(','−',tokens[n-1],')');
+    render();
+  },
+  '='(){equals()},
+  '1/x'(){tokens=['1','÷','(',...(done?['Ans']:tokens),')'];done=false;render()},
+  MC(){memory=0;save();render()},
+  MR(){insert(memory<0?'−'+fmt(-memory):fmt(memory))},
+  'M+'(){addMem(1)},
+  'M−'(){addMem(-1)}
+};
+function addMem(s){try{memory+=s*evaluate(tokens.length?tokens:['0'],deg);save();render()}catch(e){render('Error')}}
+
+/* Teclas: [etiqueta, tokens a insertar o acción, clase] */
+function build(id,keys){
+  for(const [label,val,cls,name] of keys){
+    const b=document.createElement('button');
+    b.type='button';b.textContent=label;if(cls)b.className=cls;if(name)b.setAttribute('aria-label',name);
+    b.onclick=()=>{
+      try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+      if(typeof val==='string'&&actions[val])return actions[val]();
+      [].concat(val??label).forEach(insert);
+    };
+    $(id).append(b);
+  }
+}
+const fn=n=>[n,[n,'(']];
+build('p1',[fn('sin'),fn('cos'),fn('tan'),fn('√'),['x²','²'],['^'],fn('ln'),fn('log'),['π'],['e'],['('],[')']]);
+build('p2',[fn('asin'),fn('acos'),fn('atan'),fn('∛'),['n!','!'],['1/x','1/x'],fn('abs'),fn('exp'),['10ˣ',['10','^']],['Ans'],['EE',['×','10','^']],['x³',['^','3']],['MC','MC'],['MR','MR'],['M+','M+'],['M−','M−']]);
+build('pad',[['AC','AC','del'],['⌫','⌫','del','Borrar'],['%','%','op'],['÷','÷','op'],
+  ['7'],['8'],['9'],['×','×','op'],['4'],['5'],['6'],['−','−','op'],['1'],['2'],['3'],['+','+','op'],
+  ['±','±','op','Cambiar signo'],['0'],['.'],['=','=','eq']]);
+
+function tab(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('t1').setAttribute('aria-selected',n===1);$('t2').setAttribute('aria-selected',n===2)}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+$('mode').onclick=()=>{deg=!deg;done=false;save();render()};
+$('mem').onclick=()=>actions.MR();
+$('clear').onclick=()=>{history=[];save();renderHist()};
+$('copy').onclick=()=>{
+  const el=$('res'),flash=t=>{$('copy').textContent=t;setTimeout(()=>$('copy').textContent='Copiar',1300)};
+  const select=()=>{getSelection().selectAllChildren(el);flash('Seleccionado')};
+  try{navigator.clipboard.writeText(el.textContent).then(()=>flash('Copiado'),select)}catch(e){select()}
+};
+addEventListener('keydown',e=>{
+  const map={'*':'×','/':'÷','-':'−'},k=map[e.key]||e.key;
+  if(/^[\d.+×÷−^()%!]$/.test(k))insert(k);
+  else if(k==='Enter'||k==='='){e.preventDefault();equals()}
+  else if(k==='Backspace')actions['⌫']();
+  else if(k==='Escape')actions.AC();
+});
+renderHist();render();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+/*
+  Copyright © 2026 Cristixn.Dev
+  All Rights Reserved.
+*/
+
+/* ===== Añadido: pantalla completa sin scroll (no modifica el código anterior) ===== */
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+main{height:100%;display:flex;flex-direction:column;gap:clamp(4px,1vh,12px);padding-block:clamp(4px,1.2vh,14px)}
+main>*{flex:none;min-height:0}
+h1{font-size:clamp(18px,3.4vh,26px)}
+.lab{font-size:clamp(8px,1.3vh,11px)}
+header svg{width:clamp(30px,5.5vh,52px);height:auto}
+h2{font-size:clamp(8px,1.2vh,11px);margin:0 0 clamp(2px,.6vh,8px)}
+.screen{padding:clamp(6px,1.2vh,16px) 14px}
+.core{min-height:0;height:clamp(50px,11vh,120px)}
+.core svg{width:auto;height:90%;max-width:78px}
+#expr{font-size:clamp(12px,2vh,18px);min-height:1.3em}
+#res{font-size:clamp(24px,5vh,44px)!important;line-height:1.15}
+.pill{padding:clamp(3px,.8vh,9px) 14px;font-size:clamp(12px,1.7vh,14px)}
+main>.panel{display:flex;flex-direction:column;padding:clamp(6px,1vh,14px) 10px;border-radius:18px}
+main>.panel:nth-of-type(2){flex:3 1 0}
+main>.panel:nth-of-type(3){flex:5 1 0}
+.panel .grid{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);gap:clamp(3px,.8vh,8px)}
+.panel .grid button{height:auto;min-height:0;line-height:1;font-size:clamp(14px,2.6vh,21px)}
+.panel .six button{font-size:clamp(11px,1.9vh,16px)}
+.panel .grid .eq{font-size:clamp(18px,3.4vh,28px)}
+main>.panel:last-of-type .head h2{margin:0}
+#clear{padding-block:2px}
+#hist{height:clamp(20px,5vh,70px);font-size:12px}
+#hist button{padding:2px 0}
+#hist b{display:inline;font-size:14px;margin-left:8px}
+footer{font-size:9px}
+footer{flex-wrap:wrap;justify-content:center;column-gap:10px;letter-spacing:.08em}
+@media (max-height:680px){h2:not(.head h2){display:none}
+  .lab{display:block}}
+@media (orientation:landscape) and (max-height:600px){
+  main{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;column-gap:10px}
+  header{grid-area:1/1}.screen{grid-area:2/1}main>.row{grid-area:3/1}
+  main>.panel:nth-of-type(2){grid-area:4/1}
+  main>.panel:nth-of-type(3){grid-area:1/2/6/2}
+  main>.panel:last-of-type{grid-area:5/1}
+  h2:not(.head h2){display:none}
+  footer{grid-column:1/-1;grid-row:6}
+  .lab{display:block}
+}
+</style>
